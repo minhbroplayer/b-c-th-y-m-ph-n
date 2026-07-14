@@ -252,22 +252,17 @@ body{font-family:'Be Vietnam Pro',sans-serif;color:#1a1a1a;line-height:1.6;backg
     </div>
 
         <div class="pay-divider" id="dang-ky">Điền thông tin đăng ký</div>
-    <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 14px;margin-bottom:12px;text-align:center;font-size:13px;color:#065f46">
-      Mã đơn của bạn: <strong style="font-size:16px;color:#d97706" id="order-code-top">DH------</strong> — nhớ điền mã này vào ô <strong>"Mã đơn hàng"</strong> trong form
+    <div style="background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;padding:20px;margin:0 auto 8px;max-width:420px">
+      <div style="font-size:13px;color:#374151;margin-bottom:6px;font-weight:700">Họ và tên *</div>
+      <input id="reg-name" type="text" placeholder="Nguyễn Văn A" style="width:100%;padding:11px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;margin-bottom:12px;font-family:inherit;box-sizing:border-box">
+      <div style="font-size:13px;color:#374151;margin-bottom:6px;font-weight:700">Số điện thoại *</div>
+      <input id="reg-phone" type="tel" placeholder="0901234567" style="width:100%;padding:11px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;margin-bottom:12px;font-family:inherit;box-sizing:border-box">
+      <div style="font-size:13px;color:#374151;margin-bottom:6px;font-weight:700">Email nhận link học *</div>
+      <input id="reg-email" type="email" placeholder="ban@gmail.com" style="width:100%;padding:11px 12px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;margin-bottom:16px;font-family:inherit;box-sizing:border-box">
+      <button class="cta-btn" style="width:100%;font-size:15px" onclick="submitReg(this)">ĐĂNG KÝ — HIỆN QR THANH TOÁN ↓</button>
+      <div id="reg-msg" style="display:none;margin-top:12px;border-radius:8px;padding:10px 12px;font-size:13px;text-align:center"></div>
     </div>
-    <div style="background:#f8fafc;border:1.5px solid #e5e7eb;border-radius:12px;overflow:hidden;margin-bottom:8px;">
-      <iframe 
-        src="https://docs.google.com/forms/d/1qTS3i-qjQ8wrchpIyG7QEqA2BsR0Wvc10d6vZXJiT-A/viewform?embedded=true&hl=vi" 
-        width="100%" 
-        height="900" 
-        frameborder="0" 
-        marginheight="0" 
-        marginwidth="0"
-        style="display:block">
-        Đang tải form...
-      </iframe>
-    </div>
-    <div class="payment-note" style="margin-bottom:20px">Sau khi gửi form, Master Hiệp sẽ xác nhận và gửi link học qua email trong vòng 15 phút.</div>
+    <div class="pay-note" style="margin-bottom:20px">Điền thông tin → bấm đăng ký → quét QR chuyển khoản. Hệ thống <strong>tự xác nhận và gửi link học vào email trong ~1 phút</strong> sau khi nhận tiền.</div>
     <div class="pay-divider" id="payment">Quét QR hoặc chuyển khoản</div>
     <div class="qr-card">
       <div class="qr-logos">
@@ -344,8 +339,34 @@ var oct=document.getElementById('order-code-top');if(oct)oct.textContent=orderCo
 document.getElementById('sepay-qr').src='https://qr.sepay.vn/img?acc=0908673888&bank=MB&amount=3686000&des='+orderCode;
 function copyOrder(btn){navigator.clipboard.writeText(orderCode);btn.textContent='✓ Đã sao chép '+orderCode;setTimeout(function(){btn.textContent='📋 Sao chép mã đơn'},2000)}
 </script>
+<script>
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzaRTEN_3faiBfs91oE5HngIgZtGyFKsECCu9rYbtdWZ2GsurAXPuZrsDBNUGZWHkzonA/exec';
+function submitReg(btn){
+  var name=document.getElementById('reg-name').value.trim();
+  var phone=document.getElementById('reg-phone').value.trim();
+  var email=document.getElementById('reg-email').value.trim();
+  var msg=document.getElementById('reg-msg');
+  if(!name||!phone||email.indexOf('@')===-1){
+    msg.style.display='block';msg.style.background='#fef2f2';msg.style.border='1px solid #fecaca';msg.style.color='#991b1b';
+    msg.textContent='Vui lòng điền đủ Họ tên, SĐT và Email hợp lệ';return;
+  }
+  btn.disabled=true;btn.textContent='Đang gửi...';
+  var body=new URLSearchParams({action:'dangky',ma_don:orderCode,ho_ten:name,sdt:phone,email:email});
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).then(function(){
+    msg.style.display='block';msg.style.background='#ecfdf5';msg.style.border='1px solid #a7f3d0';msg.style.color='#065f46';
+    msg.innerHTML='✅ Đăng ký thành công! Mã đơn: <b>'+orderCode+'</b><br>Quét QR bên dưới để thanh toán — link học gửi về <b>'+email+'</b>';
+    btn.textContent='✓ ĐÃ ĐĂNG KÝ — QUÉT QR BÊN DƯỚI';
+    document.querySelector('.qr-card').scrollIntoView({behavior:'smooth'});
+  }).catch(function(){
+    btn.disabled=false;btn.textContent='ĐĂNG KÝ — HIỆN QR THANH TOÁN ↓';
+    msg.style.display='block';msg.style.background='#fef2f2';msg.style.border='1px solid #fecaca';msg.style.color='#991b1b';
+    msg.textContent='Có lỗi kết nối, bạn thử lại nhé';
+  });
+}
+</script>
 </body>
 </html>
+
 
 
 
