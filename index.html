@@ -271,19 +271,19 @@ body{font-family:'Be Vietnam Pro',sans-serif;color:#1a1a1a;line-height:1.6;backg
     <div class="pay-divider" id="payment">Quét QR hoặc chuyển khoản</div>
     <div class="qr-card">
       <div class="qr-logos">
-        <div class="bidv-logo"><span class="bidv-star">✦</span> BIDV</div>
+        <div class="bidv-logo" style="background:#141ed2"><span class="bidv-star" style="color:#fff">★</span> MB BANK</div>
         <div class="vietqr-logo"><span class="viet">VIET</span><span class="qr">QR</span>™</div>
       </div>
       <img id="sepay-qr" src="" alt="QR thanh toan" class="qr-img">
-      <div class="qr-name">NGUYEN PHAM BINH MINH</div>
-      <div class="qr-account">8892370989</div>
-      <div class="qr-bank">Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</div>
+      <div class="qr-name">NGUYEN MINH HIEP</div>
+      <div class="qr-account">0908673888</div>
+      <div class="qr-bank">Ngân hàng TMCP Quân Đội (MB Bank)</div>
       <div style="background:#fff7ed;border:1.5px dashed #f0b429;border-radius:8px;padding:10px 12px;margin:12px 0 4px">
         <div style="font-size:11px;color:#92400e;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Mã đơn của bạn</div>
         <div style="font-size:24px;font-weight:900;color:#d97706;letter-spacing:2px" id="order-code">DH------</div>
       </div>
       <button class="copy-btn" onclick="copyOrder(this)">📋 Sao chép mã đơn</button>
-      <button class="copy-btn" onclick="navigator.clipboard.writeText('8892370989');this.textContent='✓ Đã sao chép!';setTimeout(()=>this.textContent='📋 Sao chép số TK',2000)">📋 Sao chép số TK</button>
+      <button class="copy-btn" onclick="navigator.clipboard.writeText('0908673888');this.textContent='✓ Đã sao chép!';setTimeout(()=>this.textContent='📋 Sao chép số TK',2000)">📋 Sao chép số TK</button>
     </div>
     <div class="pay-note"><strong>Quét QR</strong> — số tiền 3.686.000đ và mã đơn đã được điền sẵn, không cần gõ gì thêm.<br>Sau khi chuyển khoản thành công, hệ thống <strong>tự động xác nhận và gửi link học vào email của bạn trong ~1 phút</strong>.</div>
 
@@ -341,10 +341,11 @@ setInterval(updateLive,3500);
 var orderCode='DH'+Math.floor(100000+Math.random()*900000);
 document.getElementById('order-code').textContent=orderCode;
 var oct=document.getElementById('order-code-top');if(oct)oct.textContent=orderCode;
-document.getElementById('sepay-qr').src='https://qr.sepay.vn/img?acc=8892370989&bank=BIDV&amount=3686000&des='+orderCode;
+document.getElementById('sepay-qr').src='https://qr.sepay.vn/img?acc=0908673888&bank=MB&amount=3686000&des='+orderCode;
 function copyOrder(btn){navigator.clipboard.writeText(orderCode);btn.textContent='✓ Đã sao chép '+orderCode;setTimeout(function(){btn.textContent='📋 Sao chép mã đơn'},2000)}
 </script>
 </body>
 </html>
+
 
 
